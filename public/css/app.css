@@ -1,0 +1,226 @@
+/* =========================================================================
+   Design tokens — Tienda API (paleta e-commerce profesional)
+   ========================================================================= */
+:root {
+    --tienda-ink: #10162B;        /* fondo header / texto fuerte */
+    --tienda-ink-soft: #1E2540;   /* panel oscuro secundario */
+    --tienda-accent: #4F46E5;     /* acción primaria (indigo eléctrico) */
+    --tienda-accent-dark: #4338CA;
+    --tienda-success: #16A34A;    /* pagado / disponible */
+    --tienda-warning: #D97706;    /* pendiente */
+    --tienda-danger: #DC2626;     /* error / agotado */
+    --tienda-bg: #F6F7FB;         /* fondo general */
+    --tienda-card: #FFFFFF;
+    --tienda-border: #E4E7F0;
+    --tienda-text: #1E2540;
+    --tienda-text-muted: #6B7280;
+    --tienda-radius: 14px;
+    --font-display: 'Sora', 'Segoe UI', sans-serif;
+    --font-body: 'Inter', 'Segoe UI', sans-serif;
+}
+
+body {
+    background-color: var(--tienda-bg);
+    color: var(--tienda-text);
+    font-family: var(--font-body);
+}
+
+h1, h2, h3, h4, h5, .navbar-brand, .display-title {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+}
+
+/* ---------------------------------------------------------------------
+   Navbar
+   --------------------------------------------------------------------- */
+.navbar-tienda {
+    background-color: var(--tienda-ink);
+}
+
+.navbar-tienda .navbar-brand {
+    font-weight: 700;
+    font-size: 1.35rem;
+    color: #fff;
+}
+
+.navbar-tienda .navbar-brand .brand-dot {
+    color: var(--tienda-accent);
+}
+
+.navbar-tienda .nav-link {
+    color: rgba(255, 255, 255, 0.75);
+    font-weight: 500;
+}
+
+.navbar-tienda .nav-link:hover,
+.navbar-tienda .nav-link.active {
+    color: #fff;
+}
+
+.btn-accent {
+    background-color: var(--tienda-accent);
+    border-color: var(--tienda-accent);
+    color: #fff;
+    font-weight: 600;
+}
+
+.btn-accent:hover, .btn-accent:focus {
+    background-color: var(--tienda-accent-dark);
+    border-color: var(--tienda-accent-dark);
+    color: #fff;
+}
+
+.btn-outline-accent {
+    border-color: var(--tienda-accent);
+    color: var(--tienda-accent);
+    font-weight: 600;
+}
+
+.btn-outline-accent:hover {
+    background-color: var(--tienda-accent);
+    color: #fff;
+}
+
+/* ---------------------------------------------------------------------
+   Hero
+   --------------------------------------------------------------------- */
+.hero-tienda {
+    background: linear-gradient(135deg, var(--tienda-ink) 0%, var(--tienda-ink-soft) 100%);
+    color: #fff;
+    border-radius: 0 0 28px 28px;
+    padding: 3.5rem 0 3rem;
+}
+
+.hero-tienda .eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 0.75rem;
+    color: #A5B4FC;
+    font-weight: 700;
+}
+
+.hero-tienda p.lead {
+    color: rgba(255, 255, 255, 0.75);
+    max-width: 40ch;
+}
+
+/* ---------------------------------------------------------------------
+   Catálogo
+   --------------------------------------------------------------------- */
+.card-producto {
+    background-color: var(--tienda-card);
+    border: 1px solid var(--tienda-border);
+    border-radius: var(--tienda-radius);
+    overflow: hidden;
+    transition: transform .15s ease, box-shadow .15s ease;
+    height: 100%;
+}
+
+.card-producto:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(16, 22, 43, 0.08);
+}
+
+.card-producto .card-img-top {
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    background-color: #EEF0F7;
+}
+
+.card-producto .card-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.02rem;
+}
+
+.card-producto .precio {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.15rem;
+    color: var(--tienda-ink);
+}
+
+.badge-stock-ok {
+    background-color: rgba(22, 163, 74, 0.12);
+    color: var(--tienda-success);
+    font-weight: 600;
+}
+
+.badge-stock-low {
+    background-color: rgba(217, 119, 6, 0.12);
+    color: var(--tienda-warning);
+    font-weight: 600;
+}
+
+.badge-stock-out {
+    background-color: rgba(220, 38, 38, 0.12);
+    color: var(--tienda-danger);
+    font-weight: 600;
+}
+
+/* ---------------------------------------------------------------------
+   Carrito (offcanvas)
+   --------------------------------------------------------------------- */
+.cart-item {
+    border-bottom: 1px solid var(--tienda-border);
+    padding: 0.85rem 0;
+}
+
+.cart-item:last-child {
+    border-bottom: none;
+}
+
+.cart-fab-badge {
+    font-size: 0.65rem;
+    transform: translate(-40%, -40%) !important;
+}
+
+/* ---------------------------------------------------------------------
+   Estados de orden
+   --------------------------------------------------------------------- */
+.badge-status-pending { background-color: rgba(217, 119, 6, 0.12); color: var(--tienda-warning); }
+.badge-status-paid { background-color: rgba(22, 163, 74, 0.12); color: var(--tienda-success); }
+.badge-status-cancelled,
+.badge-status-failed { background-color: rgba(220, 38, 38, 0.12); color: var(--tienda-danger); }
+
+/* ---------------------------------------------------------------------
+   Formularios / tarjeta Stripe
+   --------------------------------------------------------------------- */
+.form-control:focus, .form-select:focus {
+    border-color: var(--tienda-accent);
+    box-shadow: 0 0 0 0.2rem rgba(79, 70, 229, 0.15);
+}
+
+#card-element-container {
+    border: 1px solid var(--tienda-border);
+    border-radius: 10px;
+    padding: 0.9rem 1rem;
+    background-color: #fff;
+}
+
+.section-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+}
+
+.empty-state {
+    padding: 3rem 1rem;
+    text-align: center;
+    color: var(--tienda-text-muted);
+}
+
+.skeleton {
+    background: linear-gradient(90deg, #EEF0F7 25%, #E4E7F0 37%, #EEF0F7 63%);
+    background-size: 400% 100%;
+    animation: skeleton-loading 1.4s ease infinite;
+    border-radius: 8px;
+}
+
+@keyframes skeleton-loading {
+    0% { background-position: 100% 50%; }
+    100% { background-position: 0 50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .card-producto, .skeleton { transition: none; animation: none; }
+}
